@@ -1,6 +1,6 @@
 # Засах шаардлагагүй зүйлс (what NOT to change)
 
-Read this before changing anything. Every item here is native Mongolian that an editor trained on English advice, or on "AI tell" lists, would wrongly remove. Items marked [өгөгдөл] were measured on pre-2021 human Mongolian (see ai-output.md).
+Read this before changing somebody's text. It does not bind you when you write or translate something new, and it gives way when the user says the text sounds wrong: then the text has a problem, so find it instead of defending the text. Every item here is native Mongolian that an editor trained on English advice, or on "AI tell" lists, would wrongly remove. Items marked [өгөгдөл] were measured on pre-2021 human Mongolian (see ai-output.md).
 
 ## Native features (keep)
 

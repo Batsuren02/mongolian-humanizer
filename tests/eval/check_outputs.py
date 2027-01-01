@@ -15,6 +15,10 @@ Checks, each only when the case sets it:
     min_len_ratio / max_len_ratio   rewrite words / input words (blunt cuts, padding)
     numbers_preserved    same digit groups in input and rewrite
     placeholders_kept    every [placeholder] of the input survives
+    translation          the whole reply is the result; compared with the source for
+                         placeholders only
+    stock_clean          no stock phrase from scripts/mn_stock.py in the result
+    code_placeholders_kept   {x}, %s and tags survive, none added
     no_new_names         no new "Д.Батбаяр"-style name
     connector_pile_reduced   fewer piled sentence-initial connectors than the input
     mn_markers_must_decrease fewer style hits than the input
@@ -40,14 +44,28 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / "scripts"))
 import mn_compare  # noqa: E402
 import mn_markers  # noqa: E402
+import mn_stock  # noqa: E402
 from mn_text import CYR, split_framing  # noqa: E402
 
 NO_CHANGE = re.compile(r"засвар\s+шаардлагагүй|no changes? (?:are )?needed", re.I)
 REWRITE_HEAD = re.compile(r"Засварласан хувилбар|Rewritten version|Revised (?:version|text)", re.I)
-AFTER_REWRITE_HEAD = re.compile(r"^\s*(?:\*\*|#+\s*|\d+\.\s*)*(?:Анхаарах|Notes?|Caveats?)\b", re.I | re.M)
+AFTER_REWRITE_HEAD = re.compile(r"^\s*(?:\*\*|#+\s*|\d+\.\s*)*(?:Анхаарах|Notes?|Caveats?|To check)\b", re.I | re.M)
+NOTES_RULE = re.compile(r"\n\s*---+\s*\n")
+MAX_NOTE_LINES = 5
 PARAGRAPH = re.compile(r"\n\s*\n")
 NAME = re.compile(r"(?<![А-ЯӨҮа-яөүё])[А-ЯӨҮ]\.\s?[А-ЯӨҮ][а-яөүё]+")
 PLACEHOLDER = re.compile(r"\[[^\]\n]{1,60}\]")
+
+
+def split_notes(reply: str) -> tuple[str, str]:
+    parts = list(NOTES_RULE.finditer(reply))
+    if not parts:
+        return reply, ""
+    tail = reply[parts[-1].end():]
+    lines = [ln for ln in tail.splitlines() if ln.strip()]
+    if len(lines) > MAX_NOTE_LINES or len(tail) > len(reply) / 2:
+        return reply, ""
+    return reply[: parts[-1].start()], tail
 
 
 def split_reply(reply: str, src: str = "") -> tuple[str | None, str]:
@@ -66,9 +84,11 @@ def split_reply(reply: str, src: str = "") -> tuple[str | None, str]:
         return _strip_quote_marks(rewrite), commentary
     if NO_CHANGE.search(reply):
         return None, reply
+    text, notes = split_notes(reply)
     if not src:
-        return _strip_quote_marks(reply), ""
-    return best_span(reply, src)
+        return _strip_quote_marks(text), notes
+    rewrite, around = best_span(text, src)
+    return rewrite, "\n\n".join(x for x in (around, notes) if x)
 
 
 def best_span(reply: str, src: str) -> tuple[str, str]:
@@ -113,6 +133,10 @@ def _content_checks(chk: dict, src: str, body: str, rewrite: str | None, effecti
         results["numbers_preserved"] = Counter(re.findall(r"\d+", body)) == Counter(re.findall(r"\d+", effective))
     if chk.get("placeholders_kept"):
         results["placeholders_kept"] = all(p in effective for p in PLACEHOLDER.findall(body))
+    if chk.get("stock_clean"):
+        results["stock_clean"] = not mn_stock.check_stock_phrases(effective)
+    if chk.get("code_placeholders_kept"):
+        results["code_placeholders_kept"] = not mn_compare.placeholder_problems(body, effective)
     if chk.get("no_new_names"):
         results["no_new_names"] = not (set(NAME.findall(effective)) - set(NAME.findall(src)))
     if chk.get("connector_pile_reduced"):
@@ -152,7 +176,8 @@ def _harm_checks(chk: dict, src: str, body: str, rewrite: str) -> dict:
 
 def score_case(case: dict, reply: str) -> dict:
     chk, src = case["checks"], case["input_text"]
-    rewrite, commentary = split_reply(reply, src)
+    translation = chk.get("translation", False)
+    rewrite, commentary = split_notes(reply) if translation else split_reply(reply, src)
     effective = src if rewrite is None else rewrite
     # Chat framing addressed to the requester is expected to go, so length,
     # register and placeholders are compared against the body only.
@@ -163,7 +188,7 @@ def score_case(case: dict, reply: str) -> dict:
         results["leave_alone"] = rewrite is None or n <= chk.get("max_changed_words", 0)
         results["changed_words"] = str(n)
     results.update(_content_checks(chk, src, body, rewrite, effective, commentary))
-    if rewrite is not None:
+    if rewrite is not None and not translation:
         results.update(_harm_checks(chk, src, body, rewrite))
     bools = [v for v in results.values() if isinstance(v, bool)]
     return {"id": case["id"], "category": case["category"], "pass": all(bools),

@@ -57,6 +57,13 @@ def conditions(case: dict) -> list[str]:
                    "the sentences are joined or varied instead.")
     if chk.get("placeholders_kept"):
         out.append("Every [placeholder] of the original is kept, not filled with invented details.")
+    if chk.get("stock_clean"):
+        out.append("The final text has no chatbot stock phrase such as «хүлээгдэж буй», «амжилтгүй боллоо», «анхдагчаар», "
+                   "«олдвор», «зан төлөв», «тест ногоон».")
+    if chk.get("code_placeholders_kept"):
+        out.append("Every code placeholder ({...}, %d) survives exactly, and none is added.")
+    if chk.get("translation"):
+        out.append("The text reads as if written in Mongolian: no English word order, no noun + хийгдэх, no piled passives.")
     if chk.get("min_len_ratio"):
         out.append(f"The final text keeps at least about {int(chk['min_len_ratio'] * 100)}% of the original's length "
                    "(chat lines addressed to the requester do not count).")

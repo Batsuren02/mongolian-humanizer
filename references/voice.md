@@ -12,7 +12,7 @@ How to recognise it:
 - The conclusion repeats the opening in grander words.
 
 What to do:
-- **Do not invent** examples, experiences, or opinions (hard rule).
+- **Do not invent** examples, experiences, or opinions.
 - Keep every specific the text does have, and move it forward.
 - In the "Анхаарах" note, tell the author where their own example or view would bring the text to life ("Энд өөрийн туршлагаас нэг жишээ оруулбал илүү амьд болно").
 - If the user supplies their angle or details, weave them in.

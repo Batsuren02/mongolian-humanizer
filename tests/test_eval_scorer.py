@@ -101,6 +101,29 @@ class FixtureTest(unittest.TestCase):
         self.assertIn("Амжилт", commentary)
 
 
+class NotesAfterTheTextTest(unittest.TestCase):
+    SRC = CASES["C01-translated-report"]["input_text"]
+    FIXED = (
+        "Өчигдөр сургууль дээр эцэг эхчүүдтэй уулзсан. Уулзалтаар хүүхдүүдийн сурлагын асуудлыг хөндөж, "
+        "олон эцэг эх санал хэлсэн бөгөөд багш нар саналыг нь хүлээн авсан. Цаашид хамтын ажиллагаагаа "
+        "сайжруулах болно."
+    )
+
+    def test_short_notes_after_a_rule_are_commentary(self):
+        reply = self.FIXED + "\n\n---\n\n«Уулзалт хийгдсэн» гэснийг үйл үг болгов."
+        rewrite, notes = co.split_reply(reply, self.SRC)
+        self.assertNotIn("хийгдсэн", rewrite)
+        self.assertIn("хийгдсэн", notes)
+
+    def test_old_phrases_left_in_the_text_still_fail(self):
+        reply = self.SRC + "\n\n---\n\nЗассан."
+        self.assertFalse(co.score_case(CASES["C01-translated-report"], reply)["pass"])
+
+    def test_versions_kept_apart_with_rules_are_not_notes(self):
+        reply = "Нэг дэх хувилбар энд байна.\n\n---\n\n" + "Хоёр дахь хувилбар урт байна. " * 20
+        self.assertEqual(co.split_notes(reply)[1], "")
+
+
 class CasesFileTest(unittest.TestCase):
     def test_public_cases_carry_no_third_party_human_text(self):
         for c in CASES.values():
@@ -117,6 +140,32 @@ class CasesFileTest(unittest.TestCase):
     def test_at_least_twenty_cases_and_leave_alone_cases(self):
         self.assertGreaterEqual(len(CASES), 20)
         self.assertGreaterEqual(sum(1 for c in CASES.values() if c["checks"].get("leave_alone")), 10)
+
+
+class WorkTextCasesTest(unittest.TestCase):
+    GOOD_UI = (
+        "delete_confirm = {guest} гэсэн нэртэй захиалгыг устгах уу? Устгавал буцааж болохгүй.\n"
+        "save_failed = Хадгалж чадсангүй. Дахин оролдоно уу.\n"
+        "already_paid = Энэ захиалгын төлбөрийг төлсөн байна.\n"
+        "status_pending = Төлбөр ороогүй\n"
+        "rooms_left = {count} өрөө үлдсэн\n"
+        "btn_cancel = Болих\n"
+        "pin_error = PIN буруу байна. %d удаа оролдож болно."
+    )
+
+    def test_native_translation_passes(self):
+        result = co.score_case(CASES["I01-ui-translate"], self.GOOD_UI)
+        self.assertTrue(result["pass"], result["checks"])
+
+    def test_calques_and_lost_placeholders_fail(self):
+        bad = self.GOOD_UI.replace("Хадгалж чадсангүй", "Хадгалах амжилтгүй боллоо").replace("{count}", "3")
+        checks = co.score_case(CASES["I01-ui-translate"], bad)["checks"]
+        self.assertFalse(checks["stock_clean"])
+        self.assertFalse(checks["code_placeholders_kept"])
+
+    def test_unknown_outcome_must_not_become_failed(self):
+        reply = "45,000 төгрөгийн төлбөр амжилтгүй болсон. Дахин бүү уншуулаарай."
+        self.assertFalse(co.score_case(CASES["I06-unknown-outcome"], reply)["pass"])
 
 
 if __name__ == "__main__":

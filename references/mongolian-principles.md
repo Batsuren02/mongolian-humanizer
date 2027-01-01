@@ -2,6 +2,8 @@
 
 Tags: **[эх сурвалж]** = stated in a Mongolian stylistics or linguistics source (see sources.md). **[дүгнэлт]** = this skill's inference from those sources.
 
+The numbers are this file's own; SKILL.md lists the same ideas in a shorter order.
+
 Contents: 1 the verb · 2 Mongolian skeleton · 3 balance and pairing · 4 converb chains · 5 fit the style · 6 endings and particles · 7 respect
 
 ## 1. Үйл үг бол амин сүнс (the verb carries the sentence)

@@ -10,6 +10,8 @@ Prints JSON: "ok", a list of "problems", and metrics. A problem is any of:
     lower_rung      a derogatory-rung word ("гудрах") the original did not have
     numbers_changed a digit group added, dropped or changed
     quote_changed   a quoted span no longer appears verbatim
+    placeholder_changed  a code placeholder or tag ({name}, %s, %(x)s, ${x}, <b>)
+                    was lost, translated or added; moving it is fine
     much_shorter    under 70% of the original's words (blunt shortening)
     chopped         more and much shorter sentences (curt splitting)
 
@@ -37,11 +39,12 @@ from mn_text import CYR, split_framing, split_sentences  # noqa: E402
 WORDS = re.compile(rf"[{CYR}A-Za-z0-9]+")
 NUMBERS = re.compile(r"\d+")
 QUOTE = re.compile(r'"([^"\n]{3,})"|«([^»\n]{3,})»|“([^”\n]{3,})”')
+CODE_PLACEHOLDER = re.compile(
+    r"\$?\{[^{}\n]*\}|%(?:\(\w+\)|\d+\$)?\d*(?:\.\d+)?[sdf@](?![A-Za-z])|</?[A-Za-z][^<>\n]*>"
+)
 B = rf"(?<![{CYR}])"
 E = rf"(?![{CYR}])"
 
-# Politeness and stance markers whose loss signals a register drop (SKILL.md
-# principles 6 and 7, the tone guard).
 REGISTER_MARKERS: dict[str, re.Pattern[str]] = {
     "Та-address": re.compile(
         rf"{B}(?:Та|Танд|Таны|Танаа|танаа|Таныг|Танаас|Танай|танай|тань|[Тт]а бүх[{CYR}]*){E}"
@@ -114,6 +117,11 @@ def _new_matches(rx: re.Pattern[str], body: str, rewrite: str) -> list[str]:
     return [m for m in rx.findall(rewrite) if m.lower() not in old]
 
 
+def placeholder_problems(body: str, rewrite: str) -> list[str]:
+    before, after = Counter(CODE_PLACEHOLDER.findall(body)), Counter(CODE_PLACEHOLDER.findall(rewrite))
+    return [f"placeholder_changed: {p}" for p in [*(before - after), *(after - before)]]
+
+
 def compare(
     original: str,
     rewrite: str,
@@ -135,6 +143,7 @@ def compare(
     if Counter(NUMBERS.findall(body)) != Counter(NUMBERS.findall(rewrite)):
         problems.append("numbers_changed")
     problems += [f"quote_changed: {q[:40]}" for q in quoted_spans(body) if q not in rewrite]
+    problems += placeholder_problems(body, rewrite)
     if length_ratio < min_length_ratio:
         problems.append(f"much_shorter: {length_ratio:.2f} of the original's words")
     if not allow_merge_split and sentence_ratio > MAX_SENTENCE_RATIO and wps_ratio < MIN_WORDS_PER_SENTENCE_RATIO:

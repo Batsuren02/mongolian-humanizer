@@ -41,6 +41,11 @@
 - Short turns, particles (шүү, даа, л, биз), -лаа/-сан endings, spoken word order.
 - In posts and chats, keep the author's slang, Latin-script Mongolian, and emoji habits.
 
+### Ажлын бичвэр: дэлгэц, гарын авлага, системийн баримт (work texts)
+
+- Neutral rung, "Та", short sentences, no honorific words and no slang. Full guidance: ui-text.md and documents.md.
+- Plain is the polite choice here: the reader is busy and did not ask for a letter.
+
 ## School essays (эсээ, зохион бичлэг) [эх сурвалж: ЕБС-ийн үнэлгээний шалгуур 2021]
 
 - Grades 10 to 12 write explanatory, reflective, and persuasive essays. The 12th-grade criterion: persuade using evidence, imagery (дүрслэл), quotation (эшлэл), and notes, matching structure and style to reader and purpose.

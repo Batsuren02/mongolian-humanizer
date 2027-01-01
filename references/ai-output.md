@@ -2,9 +2,61 @@
 
 Current chatbots do not write Mongolian translationese. On the translationese markers (noun + хийх, agentless passives, redundant plurals, -сан runs, stacked "нь") their output is at or below pre-2021 human writing, while professional translation is above it **[өгөгдөл]**. What does separate them from human writers is listed here.
 
-**Evidence.** 83 replies from Claude Sonnet, Claude Haiku and GPT-5.5 to 15 ordinary requests (essay, official letter, news, Facebook post, report), compared with 139 human texts in the same five genres written before 2021. Rates are matched by genre; a tell is listed only when all three models show it and the gap is at least 1.5× with a 95% bootstrap interval. Ratios below are AI ÷ human. The human essays, letters and posts were blog essays, open letters and blog posts, so school essays and Facebook posts are not directly covered. **[өгөгдөл]** unless marked.
+**Evidence for A1 to A8.** 83 replies from Claude Sonnet, Claude Haiku and GPT-5.5 to 15 ordinary requests (essay, official letter, news, Facebook post, report), compared with 139 human texts in the same five genres written before 2021. Rates are matched by genre; a tell is listed only when all three models show it and the gap is at least 1.5× with a 95% bootstrap interval. Ratios below are AI ÷ human. The human essays, letters and posts were blog essays, open letters and blog posts, so school essays and Facebook posts are not directly covered. **[өгөгдөл]** unless marked.
 
-Contents: A1 chat framing · A2 placeholders · A3 connector piles · A4 generic voice · A5 "-х боломжтой" filler · A6 ghost experts · A7 template openers · A8 what AI leaves out (observe only) · What is not an AI tell
+Contents: A0 stock phrases in work texts · A1 chat framing · A2 placeholders · A3 connector piles · A4 generic voice · A5 "-х боломжтой" filler · A6 ghost experts · A7 template openers · A8 what AI leaves out (observe only) · What is not an AI tell
+
+## A0. Stock phrases in work texts (fix)
+
+What a reader notices first in chat answers, reports, manuals and screen text. Claude builds them from English or from developers' talk and repeats them.
+
+**Evidence.** 7,503 Claude messages written in Mongolian in 2026 (1.57 million words, mostly about software) against 28.7 million words of Mongolian web text from before 2020. Rates are per 100,000 words **[өгөгдөл]**. The topics differ, so a high ratio alone proves nothing; a phrase is listed when native text has almost none of it, or when it has a plain native twin. The script flags (`stock_phrases`, `overused_words`) fire on 56% of the Claude messages and 3% of native passages of 200 words.
+
+**Phrases native writers almost never use:**
+
+| Phrase | Native | Claude | Write |
+|---|---|---|---|
+| хүлээгдэж буй | 0.3 | 9.4 | say what has not happened: батлаагүй, дуусаагүй, шийдэгдээгүй; or хүлээж байгаа |
+| хэвээр үлдэх | 0.3 | 24 | хэвээрээ байна, өөрчлөгдөхгүй, дуусаагүй байна |
+| тест ногоон, улаан | 0 | 12% of messages | тестээр шалгахад бүгд зөв гарлаа; алдаа гарлаа |
+| зан төлөв (of a system) | 0.3 | 6.5 | ажиллагаа; яаж ажилладаг нь. Native "зан төлөв" is a person's |
+| олдвор (a finding) | 1.0 | 13 | илэрсэн алдаа, асуудал, зөрчил. Native "олдвор" is dug up by archaeologists |
+| цоорхой (a gap) | 0.5 | 11 | дутуу зүйл, дутагдал, орхигдсон зүйл |
+| нотолгоо | 1.1 | 32 | баримт, нотлох баримт |
+| анхдагчаар | 0.01 | 7.7 | анхнаасаа; өөрчлөхгүй бол |
+| алдаа өгөх | 0 | 9.8 | алдаа заах, алдаа гарах |
+| амжилтгүй болох | 0.5 | 11 | -ж чадсангүй, -сангүй, болсонгүй |
+| хөндөөгүй, хөндөхгүй (code, a file) | 0.2 | 34 | өөрчлөөгүй, засаагүй. Native "хөндөх" touches a topic or a wound |
+| нээлттэй асуулт | 0.01 | 3.3 | шийдээгүй асуудал, тодорхой болоогүй зүйл |
+| таны шийдвэр, та шийднэ | 0.01 | 7.6 | Та аль нь болохыг хэлээрэй |
+| зөвхөн унших | 0 | 1% of messages | зөвхөн харна, засахгүй |
+| чимээгүй өнгөрөх (of an error) | 0 | 1% of messages | алдаа заалгүй, мэдэгдэлгүй |
+| заавал биш | 0.01 | 4.7 | бичихгүй байж болно; албагүй |
+| захын тохиолдол | 0 | 0.3 | ховор тохиолдол |
+| хүрээнээс гадуур | 0 | 1.9 | энд хамаарахгүй |
+| ажиллуулалт, батлалт, ачаалалт | 0 | about 3 each | a verb: ажиллуулах, батлах, ачаалах |
+
+**Good words used far too often.** One use is fine. Ease the repeats:
+
+| Word | Native | Claude | Spread it over |
+|---|---|---|---|
+| аль хэдийн | 1.7 | 82 | -чихсан, -сан байна, or nothing |
+| хараахан | 2.0 | 64 | одоогоор …-аагүй байна, одоо болтол …-аагүй |
+| хэвээр | 11 | 175 | хэвээрээ, өөрчлөгдөөгүй, or nothing |
+| -магц, -мэгц | 2.0 | 64 | -хад, -нгуут, -аад |
+| автоматаар | 1.5 | 47 | систем …-на; once where it matters |
+| тусдаа, тусад нь | 4.6 | 118 | өөр, or nothing |
+| бүрд | 2.7 | 73 | бүрт, болгонд |
+| тул | 38 | 415 | учраас, болохоор, -аад, or a new sentence |
+| зөвхөн | 36 | 388 | л, or nothing |
+
+**What native text has more of:** учраас 43 against 9, болохоор 27 against 1.5, -чихсан 18 against 2, их 256 against 24, маш 70 against 4, харин 106 against 49, гэвч 24 against 6. Use them where the meaning calls for them when you write something new. Do not add them to somebody else's text.
+
+> **Before:** Тайлангийн ажил аль хэдийн дууссан. Гэхдээ хоёр олдвор хэвээр үлдсэн тул таны шийдвэр хэрэгтэй. Дүн илгээгдээгүй үед систем ямар ч алдаа өгөхгүй, чимээгүй өнгөрдөг.
+>
+> **After:** Тайлангийн ажил дууссан. Гэхдээ хоёр асуудал шийдэгдээгүй байна. Яахыг нь та хэлж өгөөрэй. Дүн илгээгдээгүй байхад систем алдаа заалгүй өнгөрдөг.
+
+(Constructed. **[дүгнэлт]**, needs a native speaker's review.)
 
 ## A1. Chat framing (remove)
 
@@ -33,7 +85,7 @@ AI templates leave "[Нэр]", "[өдөр, сар]", "________" (53 per 1,000 wo
 
 **What counts:** additive and consequence connectors (Мөн, Мөн түүнчлэн, Түүнчлэн, Иймд, Иймээс, Тиймээс, Юуны өмнө, Үүнээс гадна, Үүний зэрэгцээ). **What does not:** ordinals that number the essay's points (Нэгдүгээрт, Хоёрдугаарт), the essay frame (Нэг талаас / Нөгөө талаас, Эцэст нь, Дүгнэж хэлэхэд), and contrast (Харин, Гэвч). "Юуны өмнө" and "Дараа нь" that number points in a series (followed by Дараа нь, Хоёрдугаарт, Гуравдугаарт) work as ordinals: do not count them. "Мөн" and "Түүнчлэн" still count, even inside a series. These were not more frequent in AI text, and schools teach them.
 
-**Fix:** keep about one counted connector opener per five sentences. Remove the rest by joining the sentence to the one before it with a converb or "бөгөөд" (follow the merging rule in SKILL.md), or by simply dropping the connector when the logic is clear without it. Dropping is the default; when the link is causal ("Иймд"), drop the word rather than inventing a "тул" clause. Aim at or below the limit: merging lowers the sentence count. Keep "Иймд ...-ыг хүсье" in official letters: it is the request formula. Keep "Дүгнэж хэлэхэд" in an essay's conclusion.
+**Fix:** keep about one counted connector opener per five sentences. Remove the rest by joining the sentence to the one before it with a converb or "бөгөөд" (follow the merging rule in rhythm-and-grammar.md R1), or by simply dropping the connector when the logic is clear without it. Dropping is the default; when the link is causal ("Иймд"), drop the word rather than inventing a "тул" clause. Aim at or below the limit: merging lowers the sentence count. Keep "Иймд ...-ыг хүсье" in official letters: it is the request formula. Keep "Дүгнэж хэлэхэд" in an essay's conclusion.
 
 > **Before:** Нөгөө талаас, хэт их ашиглах нь олон сөрөг үр дагавар авчирдаг. Юуны өмнө, унтах цаг багасч, сурлагын амжилт буурдаг. Мөн нийгмийн сүлжээнд бусадтай өөрийгөө харьцуулах нь өөртөө итгэх итгэлийг сулруулж, сэтгэл гутрал, түгшүүр үүсгэх эрсдэлтэй. Үүнээс гадна онлайн дээрх хэрүүл, дээрэлхэлт, тохиромжгүй агуулгад өртөх аюул ч бий.
 >
@@ -55,7 +107,7 @@ AI templates leave "[Нэр]", "[өдөр, сар]", "________" (53 per 1,000 wo
 
 ## A5. "-х боломжтой" filler (ease when repeated)
 
-2.9 per 1,000 words in AI text, 0.3 in human text (10×). One use usually carries meaning (opportunity, possibility: keep it, see translationese.md). Deleting "боломжтой" turns "can" into a plain statement, which hard rule 4 forbids. When two pile into one sentence, chain the verbs with a converb so one "боломжтой" covers both. Where the uses sit in separate sentences and each means "can", keep them.
+2.9 per 1,000 words in AI text, 0.3 in human text (10×). One use usually carries meaning (opportunity, possibility: keep it, see translationese.md). Deleting "боломжтой" turns "can" into a plain statement, which changes the meaning. When two pile into one sentence, chain the verbs with a converb so one "боломжтой" covers both. Where the uses sit in separate sentences and each means "can", keep them.
 
 > **Before:** Танай тамгын газрын зүгээс санал хүлээн авах боломжтой эсэхийг судлан, уулзалт товлох боломжтой эсэхээ мэдэгдэхийг хүсэж байна.
 >
@@ -101,6 +153,7 @@ Measured and found not to separate AI from human Mongolian, so not a reason to c
 
 - Translationese markers: noun + хийх, agentless passives, redundant plurals, -сан runs, stacked "нь". Fix them as style or correctness problems where they occur (translationese.md), not as proof of AI.
 - Stock phrases once listed as "AI phrases": "чухал үүрэг гүйцэтгэ", "салшгүй хэсэг", "орчин үе", "зүгээр нэг ... биш", "Мөн түүнчлэн". Rare in both.
+- Chains of three genitives: in 38% of native passages of 200 words, 8% of Claude messages.
 - Paired words: about 1.8× more in AI text, but driven by topic words. Keep protecting them.
 - Dashes: Claude uses many more than human writers, GPT fewer. A model habit, handled by typography.md.
 - Loanwords: no consistent difference.

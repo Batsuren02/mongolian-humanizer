@@ -5,13 +5,16 @@ Usage:
     python mn_markers.py [--register REGISTER] < FILE
 
 REGISTER is one of: auto (default), essay, official, legal, academic, news,
-literary, post. It mutes checks that are native in that register.
+literary, post, manual, ui. It mutes checks that are native in that register;
+ui adds checks for screen text (button, message and dialog calques).
 
 Prints a JSON report with three groups:
     hits          sentence-level style problems; they set the level
     flags         things to remove, flag for the author, or fix lightly
                   (chat framing, placeholders, unsourced claims, generic
-                  voice, typography); they do not set the level
+                  voice, stock and overused words with a native replacement,
+                  Latin letters inside Cyrillic words, typography); they do
+                  not set the level
     observations  absences worth noticing but never "fixing" by invention
 
 "level" (light / selective / full) is the share of sentences with a style
@@ -32,6 +35,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling import under python -I
 
+from mn_stock import (  # noqa: E402
+    check_overused,
+    check_placeholder_suffix,
+    check_script_mixups,
+    check_stock_phrases,
+    check_ui_calques,
+)
 from mn_text import (  # noqa: E402
     CYR,
     WORD,
@@ -45,7 +55,7 @@ from mn_text import (  # noqa: E402
     split_sentences,
 )
 
-REGISTERS = ("auto", "essay", "official", "legal", "academic", "news", "literary", "post")
+REGISTERS = ("auto", "essay", "official", "legal", "academic", "news", "literary", "post", "manual", "ui")
 
 
 def _compile(pattern: str) -> re.Pattern[str]:
@@ -163,6 +173,8 @@ MUTED: dict[str, frozenset[str]] = {
     "academic": frozenset({"generic_voice"}),
     "literary": frozenset({"dashes", "emoji"}),
     "post": frozenset({"emoji"}),
+    "manual": frozenset({"generic_voice", "bold_label_lists"}),
+    "ui": frozenset({"generic_voice", "placeholders"}),
 }
 
 
@@ -353,12 +365,19 @@ FLAG_CHECKS: dict[str, Callable[[str], list[str]]] = {
     "placeholders": check_placeholders,
     "chatbot_leftovers": check_chatbot,
     "unsourced_attribution": check_attribution,
+    "stock_phrases": check_stock_phrases,
+    "overused_words": check_overused,
+    "script_mixups": check_script_mixups,
     "generic_voice": check_generic_voice,
     "bolomjtoi_filler": check_bolomjtoi,
     "dashes": check_dashes,
     "title_case_headings": check_title_case,
     "emoji": check_emoji,
     "bold_label_lists": check_bold_labels,
+}
+UI_CHECKS: dict[str, Callable[[str], list[str]]] = {
+    "ui_calques": check_ui_calques,
+    "placeholder_suffix": check_placeholder_suffix,
 }
 
 
@@ -413,7 +432,8 @@ def analyze(text: str, register: str = "auto") -> dict:
     sentences, lines = [s for _, s in units], [n for n, _ in units]
     hits, touched = _style_hits(sentences, lines, register)
     muted = MUTED.get(register, frozenset())
-    flags = {name: found for name, check in FLAG_CHECKS.items() if name not in muted and (found := check(body))}
+    checks = {**FLAG_CHECKS, **UI_CHECKS} if register == "ui" else FLAG_CHECKS
+    flags = {name: found for name, check in checks.items() if name not in muted and (found := check(body))}
     framing = [x for x in (pre, out) if x]
     if framing:
         flags = {"chat_framing": framing, **flags}

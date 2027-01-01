@@ -10,7 +10,7 @@
     {
       "name": "mongolian-humanizer",
       "source": "./",
-      "description": "Edit AI-generated or translated Mongolian text following Mongolian stylistics, not English rules.",
+      "description": "Write, translate into, and edit Mongolian so it reads like a native wrote it: screen text, guides, documents, letters, essays.",
       "license": "MIT",
       "keywords": ["mongolian", "монгол", "writing", "editing", "humanize", "translationese"]
     }

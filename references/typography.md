@@ -18,6 +18,8 @@ Most rules here are **[дүгнэлт]**: general AI formatting habits. Where th
 > **Before:** Шинэ хууль — олон жилийн хэлэлцүүлгийн дараа — батлагдлаа.
 > **After:** Шинэ хууль олон жилийн хэлэлцүүлгийн дараа батлагдлаа.
 
+Joining two statements with a dash ("Хадгаллаа — цонхыг хааж болно") is the most visible habit of Claude in work texts. Write two sentences.
+
 ## Y2. Mixed quote marks
 
 Mongolian writers use «...» or "...". Both «» and “” are named as the quote marks in the official rules, which also allow them around a word used in an ironic or emphasised sense [эх сурвалж: toli.gov.mn/r §58]. Keep whichever the author uses, consistently. Do not mix «», "", and “” in one text. With no sign of preference, use "...".

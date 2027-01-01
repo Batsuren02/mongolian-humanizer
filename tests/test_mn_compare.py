@@ -116,5 +116,28 @@ class CliTest(unittest.TestCase):
         self.assertEqual(c.main(["mn_compare.py", "missing-a.txt", "missing-b.txt"]), 1)
 
 
+class PlaceholderTest(unittest.TestCase):
+    def test_moved_placeholder_is_fine(self):
+        report = c.compare("Showing {count} of {total} items", "Нийт {total} бараанаас {count} ширхэгийг харуулж байна")
+        self.assertEqual([p for p in report["problems"] if p.startswith("placeholder")], [])
+
+    def test_lost_placeholder_is_a_problem(self):
+        report = c.compare("Hello %(name)s, you have %d orders", "Сайн байна уу, танд %d захиалга ирлээ")
+        self.assertIn("placeholder_changed: %(name)s", report["problems"])
+
+    def test_translated_or_new_placeholder_is_a_problem(self):
+        report = c.compare("Delete {item}?", "{бараа} устгах уу?")
+        self.assertIn("placeholder_changed: {item}", report["problems"])
+        self.assertIn("placeholder_changed: {бараа}", report["problems"])
+
+    def test_tags_must_survive(self):
+        report = c.compare("Press <b>Save</b>", "<b>Хадгалах</b> товчийг дарна уу")
+        self.assertEqual([p for p in report["problems"] if p.startswith("placeholder")], [])
+
+    def test_percent_sign_in_prose_is_not_a_placeholder(self):
+        report = c.compare("Үнэ 50% буурсан байна.", "Үнэ 50% буурчээ.")
+        self.assertEqual([p for p in report["problems"] if p.startswith("placeholder")], [])
+
+
 if __name__ == "__main__":
     unittest.main()

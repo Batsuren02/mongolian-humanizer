@@ -1,6 +1,6 @@
 # Эх сурвалж (sources)
 
-Researched October 2026. Where a source was read only as an abstract, it says so.
+Researched October 2026, extended January 2027 (grammar.md, ui-text.md, documents.md, english-to-mongolian.md, ai-output.md A0, translationese.md T10). Where a source was read only as an abstract, it says so.
 
 ## Mongolian stylistics (найруулга зүй)
 
@@ -14,6 +14,9 @@ Researched October 2026. Where a source was read only as an abstract, it says so
   - Symmetry, сондгойруулахгүй зарчим (Сүхбаатар): https://nairuulga.mn/content/52
   - Plural rules (Отгонсүрэн): https://nairuulga.mn/content/84
   - Calques (Пүрэв-Очир): https://nairuulga.mn/content/96
+  - Correction cards, "Засаж найруулан сайжруулж, хэвшүүлэх үг хэллэгээс" (images, no author named): https://nairuulga.mn/content/100 to https://nairuulga.mn/content/107
+  - -лт (Ариунтуяа 2015): https://nairuulga.mn/content/81
+  - Residents of a place, diminutives (Дулам): https://nairuulga.mn/content/121
 - Найруулга зүй, mn.wikipedia: https://mn.wikipedia.org/wiki/Найруулга_зүй
 - Journalism stylistics lecture deck (word ladder, үг илүүдсэн/дутсан алдаа, converb sentence vs split): https://www.slideshare.net/slideshow/ss-122099900/122099900
 - Хоршоо үг deck (Бямбадорж, "хорших ёс"): https://www.slideshare.net/slideshow/mongol-helnii-horshoo-uge/32079502
@@ -34,6 +37,11 @@ Researched October 2026. Where a source was read only as an abstract, it says so
 - Галсан on paired words: https://mongoliajol.info/index.php/Altaica/article/view/5224/4607
 
 ## Grammar
+
+- Word order, modifiers before the noun, no articles, optional subject pronouns (WALS, Khalkha): https://wals.info/valuesets/81A-kha , https://wals.info/valuesets/37A-kha , https://wals.info/valuesets/101A-kha
+- Object case, required on pronouns, names and definite nouns (Geist, Guntsetseg & von Heusinger 2010, abstract): https://www.eva.mpg.de/lingua/conference/10-CompetingMotivations/pdf/Konferenz_papers/Geist_Guntsetseg_vHeusinger.pdf
+- Нансалмаа 2023, language errors in about 70 research articles ("бөгөөд", "Энэ нь" with nothing to point at): https://mongoliajol.info/index.php/MJAL/article/view/3443
+- Лхагвабаяр 2025, which spelling rules student writers break most: https://mongoliajol.info/index.php/MLLS/article/view/4928
 
 - Brosig 2015, present-tense forms, particles: https://cyberleninka.ru/article/n/aspect-and-epistemic-notions-in-the-system-of-the-present-tense-forms-in-khalkha-mongolian
 - Brosig, Yap & Ahrens 2021, "Assertion, presumption and presupposition: an account of the erstwhile nominalizer YUM in Khalkha Mongolian", Studies in Language, pp. 896-940, doi 10.1075/sl.18050.bro (abstract only; the PolyU record is dated earlier): https://research.polyu.edu.hk/en/publications/assertion-presumption-and-presupposition-an-account-of-the-erstwh/
@@ -81,6 +89,18 @@ Researched October 2026; the corpora are not shipped with the skill (third-party
 - Main results: the translationese markers in translationese.md do not separate chatbot output from human writing (professional translation does show them); chat framing, sentence-initial connectors, generic -даг and modal endings, "-х боломжтой" and unnamed experts do; human writing has far more particles, questions, first person and long converb sentences.
 - The same corpora were used to recalibrate scripts/mn_markers.py: before, it rated 38% of human essays and 73% of human reports "selective" or "full" and every AI essay "light"; after, 96-100% of human texts in every genre are "light".
 - Morphology tools checked for the script: dict-mn with spylls is the only practical analyser (a spellchecker, no POS tags); Apertium and Giella Khalkha cover a few hundred stems. Gold data: SIGMORPHON 2022 morpheme segmentation (https://github.com/sigmorphon/2022SegmentationST).
+
+## Measurement behind ai-output.md A0 and the work-text files (2027-01)
+
+The texts are not shipped with the skill; only counts are.
+
+- Native side: 48,751 pages of .mn sites in mC4 (https://huggingface.co/datasets/allenai/c4), crawled before August 2020, 28.7 million words: news, blogs, forums, shops, a few how-to pages.
+- Claude side: 7,503 messages written in Mongolian in 2026 by Claude models in one person's work sessions, 1.57 million words, mostly about software.
+- Screen-text form: 2,309 English-Mongolian string pairs of the Android system (AOSP).
+- Method: counts of exact phrases and endings per 100,000 words in each set, and example sentences read for the meaning of each phrase.
+- Limits: the topics differ (general web against software work), and one person's sessions are not all Claude output. So a phrase counts as a tell only when native text has almost none of it or has a plain twin for it. Chains of genitives were dropped as a tell after measuring: native text has more.
+- The native replacements were checked to exist in the native texts. Which one sounds best in a given sentence is a native speaker's call.
+- scripts/mn_stock.py on new samples: at least one stock phrase or overused word in 3.3% of 5,108 native passages of about 200 words, and in 56% of 5,787 Claude messages.
 
 ## Other-language humanizers that informed the structure
 

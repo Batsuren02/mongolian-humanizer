@@ -1,10 +1,10 @@
 # Орчуулгын хэллэг (translationese)
 
-Translated Mongolian, by a person or by older machine translation, keeps an English or Russian sentence and fills it with Mongolian words. These patterns are its marks. Current chatbot output mostly does **not** show them: measured against human Mongolian of the same genres, it has no more noun + хийх, passives, redundant plurals or -сан runs than human writing, while professional translation has more **[өгөгдөл]**. For chatbot output, start with ai-output.md and use this file for what is actually there.
+Translated Mongolian, by a person or by older machine translation, keeps an English or Russian sentence and fills it with Mongolian words. These patterns are its marks. Current chatbot output mostly does **not** show them: measured against human Mongolian of the same genres, it has no more noun + хийх, passives, redundant plurals or -сан runs than human writing, while professional translation has more **[өгөгдөл]**. For chatbot output, start with ai-output.md and use this file for what is actually there. When you translate yourself, use english-to-mongolian.md.
 
 Each pattern is tagged by evidence: **[эх сурвалж]** documented by Mongolian translation or stylistics scholars, **[зөвлөмж]** translator practice advice, **[дүгнэлт]** this skill's inference, **[өгөгдөл]** measured. Act firmly on the first, carefully on the others.
 
-Contents: T1 noun + хийх · T2 passives · T3 -лт coinages · T4 calqued idioms · T5 redundant plural · T6 word order · T7 pronouns · T8 quote structure · T9 Foreign words · Weak or unverified
+Contents: T1 noun + хийх · T2 passives · T3 -лт coinages · T4 calqued idioms · T5 redundant plural · T6 word order · T7 pronouns · T8 quote structure · T9 Foreign words · T10 "high" and other set pairs · Weak or unverified
 
 ## T1. Noun + хийх / хийгдэх, or process noun + явагдах / болох, for a verb [эх сурвалж]
 
@@ -106,6 +106,24 @@ Fold a split quote into one sentence ending in "гэж ... хэлэв" (unread.t
 "Контент", "фокуслах", "импакт", "фийдбэк", "челленж" where a settled Mongolian word exists (агуулга, анхаарах, нөлөө, санал, сорилт). Keep established loanwords (компьютер, интернэт, систем, програм, стратеги, менежмент) and terms the field has not settled.
 
 The test (native reader): Mongolian can say almost anything with its own words, so never bring in a Russian, English or other foreign word, and never write a clipped or invented form of one, unless the word has already become Mongolian and is more common than the native word. If it has not, use the Mongolian word or phrase. Do not add a foreign term to a text that has none, either.
+
+## T10. English "high", "wide" and other set pairs [эх сурвалж]
+
+The language council's correction cards (nairuulga.mn) name these as copies of English "high" and Russian "высокий", "широкий". Height and length take өндөр, нам, урт, богино; an amount takes их, бага; quality takes сайн, муу.
+
+| Copied | Mongolian |
+|---|---|
+| өндөр чанар, өндөр чанартай | сайн чанар, чанар сайтай, дээд зэргийн |
+| өндөр ач холбогдолтой | их ач холбогдолтой |
+| өндөр хэрэгцээ | их хэрэгцээ |
+| хичээл цугларалтын хугацаа, мал төллөлтийн үе | хичээл цугларах хугацаа, мал төллөх үе |
+| халдваргүйжүүлэлт, хаягжуулалт | халдваргүй болгох, хаяглах ажил |
+| эрүүл хоол | эрүүл мэндэд тустай хоол |
+| рекламдах | сурталчлах |
+| үнэгүй хүргэлт, сонголт хийх (Ариунтуяа 2015) | үнэгүй хүргэх, сонгох |
+| Улаанбаатарчууд (Дулам) | Улаанбаатарынхан |
+
+Act on these in new text and translations. In somebody's own text at most mention them: native web text has "өндөр чанартай" as often as "чанар сайтай", and "Улаанбаатарчууд" more often than "Улаанбаатарынхан" **[өгөгдөл]**. "Өндөр түвшинд" and "өндөр зэрэглэлийн" are ordinary.
 
 ## Weak or unverified (do not apply mechanically)
 
